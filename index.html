@@ -26,6 +26,20 @@ body:has(#page>.hero+.bar){width:min(90%,1920px)}
 #page:has(>.hero+.bar) blockquote{font-size:clamp(23px,1.72vw,32px);line-height:2.25;margin:4vh 0 2vh}
 #page:has(>.hero+.bar) .link{margin-top:4vh}
 }
+
+.bio{display:grid;grid-template-columns:36% 1fr;gap:8%;align-items:start}
+.bio .photo{aspect-ratio:4/5}
+.bio h1{margin:0;line-height:1.4}
+.bio p{margin:14px 0;line-height:1.95}
+.bio h2{border-top:1px solid #c6cdc5;margin:32px 0 12px;padding-top:18px;font-size:22px}
+.bio ul{padding:0;margin:0;list-style:none}
+.bio li{margin:8px 0;line-height:1.8}
+.bio dl{margin:0}
+.bio dt{margin-top:16px;font-size:16px;color:#465a50}
+.bio dd{margin:2px 0 0;font:20px/1.65 "Songti SC",SimSun,serif}
+.bio .identity{font-size:15px;color:#546059}
+.bio .link{margin-top:20px}
+@media(max-width:760px){.bio{display:block}.bio .photo{aspect-ratio:1.6}.bio h2{margin-top:24px}.bio dd{font-size:18px}}
 </style>
 <header><a class="name" href="#home">李荣陵</a><nav><a href="#home">首页</a><a href="#works">作品</a><a href="#events">活动</a><a href="#about">关于</a><a href="#search">搜索</a></nav></header>
 <main id="page"></main><footer><span>李荣陵　·　山河有诗</span><span><a href="#cover">返回扉页</a></span><a href="#home">回首页 ↑</a></footer>
@@ -57,8 +71,20 @@ return
 if(n>=0){let [id,t,c,v]=poems[n],next=poems[(n+1)%poems.length];s='<div class="narrow"><a href="#works">← 作品目录</a><hr style="margin:24px 0 40px;border:0;border-top:1px solid #ccd2cb"><h1>'+t+'</h1><small>李荣陵　 /　 '+c+'</small><div class="tools"><button onclick="zoom(-2)">缩小</button><button onclick="zoom(2)">放大</button></div><article id="text" style="font-size:'+size+'px">'+v.replace(/([，。])/g,'$1\n')+'</article><div class="bar"><a href="#works">全部作品</a><a href="#'+next[0]+'">下一篇 · '+next[1]+' →</a></div></div>'}
 else if(['search','works'].includes(h))s='<h1>作品目录</h1><form onsubmit="filter();return false"><input id="query" type=search aria-label="搜索作品" placeholder="搜索篇名或诗句，例如「半江秋」" oninput="filter()"><select aria-label="主题" id="cat" onchange="filter()"><option>全部</option><option>四季</option><option>山水</option><option>生活</option></select><button type=button onclick="q=\'\';cat=\'全部\';render()">重置</button></form><div id="result" aria-live="polite"></div>'
 else if(h==='events')s='<div class="hero">'+photo('event','文学活动照片')+'<div><h1>文学活动</h1><p>诗友交流与采风记录</p><small>暂无公开记录。活动时间、地点和照片待整理。</small></div></div>'
-else if(h==='about')s='<div class="hero">'+photo('portrait','作者肖像')+'<div><h1>关于李荣陵</h1><p>李荣陵，笔名蓝色火焰。写诗，也写散文。故乡的雪、河边的垂柳、阳台上的珍珠鸟，都曾走进她的文字。</p><small>个人履历和社交平台链接待本人确认。</small><br><a class="link" href="#works">浏览作品 →</a></div></div>'
-else s='<div class="hero">'+photo('cover','环境人像')+'<div><h1>李荣陵</h1><div class="meta">诗人　 /　 笔名 蓝色火焰</div><blockquote>万缕千丝拂碧流，<br>一竿斜影半江秋。</blockquote><a class="meta" href="#river">《小河傍晚即景》 ↗</a><br><a class="link" href="#works">浏览作品 →</a></div></div><div class="bar"><h2>作品选读</h2><a href="#works">全部作品 →</a></div>'+rows(poems.slice(1,4))+'<div class="hero">'+photo('daily','日常摄影')+'<div><h2>诗与日常</h2><blockquote>独占梨园托草堂，<br>风摇倩影挽流光。</blockquote><a class="link" href="#pear">读《梨花树下》 →</a></div></div>'
+else if(h==='about')s=`<div class="bio">${photo('portrait','作者肖像')}<section>
+<h1>李荣陵</h1><p class="identity">笔名　蓝色火焰</p>
+<p>李荣陵，女，1958年1月出生，中共党员。现任咸丰县唐崖农民诗社主席，创作格律诗、现代诗和散文诗。</p>
+<a class="link" href="#works">读她的作品 →</a>
+<h2>学会与任职</h2>
+<ul><li>中华诗词学会会员、湖北省诗词学会会员</li><li>湖北省楹联学会女工部副秘书长</li><li>恩施州诗词楹联学会理事</li><li>咸丰县诗词楹联学会理事</li></ul>
+<p>2023年，中央电视台《艺术名家》栏目组特聘李荣陵为艺术顾问。</p>
+<h2>作品发表</h2>
+<dl><dt>《流芳中国·百名文化界代表献礼全国两会》特刊</dt><dd>2023年发表现代诗、散文诗共7篇</dd>
+<dt>流芳中国「新百年·新征程」</dt><dd>格律诗、现代诗、散文诗近50篇</dd>
+<dt>湖北恩施《清江诗刊》</dt><dd>格律诗近30篇</dd>
+<dt>清风世界网络平台</dt><dd>诗词作品近100篇</dd></dl>
+</section></div>`
+else s='<div class="hero">'+photo('cover','环境人像')+'<div><h1>李荣陵</h1><div class="meta">诗人　 /　 笔名 蓝色火焰</div><a class="meta" href="#about">咸丰县唐崖农民诗社主席　↗</a><blockquote>万缕千丝拂碧流，<br>一竿斜影半江秋。</blockquote><a class="meta" href="#river">《小河傍晚即景》 ↗</a><br><a class="link" href="#works">浏览作品 →</a></div></div><div class="bar"><h2>作品选读</h2><a href="#works">全部作品 →</a></div>'+rows(poems.slice(1,4))+'<div class="hero">'+photo('daily','日常摄影')+'<div><h2>诗与日常</h2><blockquote>独占梨园托草堂，<br>风摇倩影挽流光。</blockquote><a class="link" href="#pear">读《梨花树下》 →</a></div></div>'
 page.innerHTML=s;if(el('query')){el('query').value=q;el('cat').value=cat;filter();if(h==='search')el('query').focus()}
 }
 window.onhashchange=()=>{render();scrollTo(0,0)};render()

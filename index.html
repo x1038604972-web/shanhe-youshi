@@ -20,9 +20,9 @@ body.front{width:100%;background:#e9efef;color:#1e2524}
 @media(max-width:820px){.cover{padding:26px 6vw;display:flex;flex-direction:column;gap:24px}.intro{display:contents}.intro h1{margin:0;order:-4}.plate{order:-3;width:72%;align-self:end;max-height:46svh;width:min(54vw,30svh)}.enter{order:-2;margin:-80px 0 12px;align-self:start;gap:.5em}.stanza{grid-template-columns:45% 55%;margin:0}.intro aside{margin-top:10px}}
 @media(max-width:365px){.cover{font-size:15px}.enter{margin:0}.plate{width:46vw}}
 @media(min-width:1024px){
-body:has(#page>.hero+.bar){width:min(90%,1920px)}
-#page:has(>.hero+.bar) .hero{grid-template-columns:56% 1fr;gap:9%;margin:4vh 0 7vh}
-#page:has(>.hero+.bar) .photo{aspect-ratio:1.36;width:100%;max-height:69svh}
+body:not(.front){width:min(90%,1920px)} .narrow{max-width:none} .narrow article{max-width:36em}
+#page>.hero{grid-template-columns:56% 1fr;gap:9%;margin:4vh 0 7vh}
+#page>.hero .photo{aspect-ratio:1.36;width:100%;max-height:69svh}
 #page:has(>.hero+.bar) blockquote{font-size:clamp(23px,1.72vw,32px);line-height:2.25;margin:4vh 0 2vh}
 #page:has(>.hero+.bar) .link{margin-top:4vh}
 }
